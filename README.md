@@ -65,6 +65,7 @@ Alto-falante / navegador
 - A voz de resposta é gerada localmente pelo Piper.
 - Quando a pergunta aberta vai para o Gemini, o **texto transcrito** é enviado para a nuvem do Google.
 - Nenhuma chave de API, senha ou configuração pessoal faz parte deste repositório.
+- As regras de permissão mínima, exposição de entidades, segredos e expansão segura estão em [`docs/seguranca.md`](docs/seguranca.md).
 
 ## Como rodar a fase 0
 
