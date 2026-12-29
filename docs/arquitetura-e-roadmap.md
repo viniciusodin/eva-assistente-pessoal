@@ -79,6 +79,7 @@ Não é objetivo reescrever o Home Assistant nem perder suas integrações.
 - [x] Piper local em português
 - [x] Pipeline de voz da EVA
 - [x] Gemini como cérebro conversacional
+- [x] Documento de segurança e privacidade
 - [ ] Clima exposto para a EVA
 - [ ] Medição de latência por etapa
 - [ ] Voz feminina em português
@@ -86,6 +87,7 @@ Não é objetivo reescrever o Home Assistant nem perder suas integrações.
 
 ### Fase 1 — corpo
 
+- [ ] Revisão de segurança do dispositivo, rede e credenciais
 - [ ] Comprar a Waveshare ESP32-S3-Touch-AMOLED-1.75C com bateria
 - [ ] Firmware de áudio e tela
 - [ ] Rostinho animado
