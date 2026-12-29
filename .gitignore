@@ -1,0 +1,20 @@
+# Configuração local do Home Assistant (contém dados pessoais e segredos)
+config/
+
+# Modelos e dados baixados pelos containers
+whisper-data/
+piper-data/
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+secrets.yaml
+*.key
+*.pem
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
