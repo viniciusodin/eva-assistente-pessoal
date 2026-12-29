@@ -1,0 +1,26 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "8123:8123"
+    restart: unless-stopped
+
+  whisper:
+    container_name: whisper
+    image: rhasspy/wyoming-whisper:latest
+    command: --model small-int8 --beam-size 1 --language pt
+    volumes:
+      - ./whisper-data:/data
+    restart: unless-stopped
+
+  piper:
+    container_name: piper
+    image: rhasspy/wyoming-piper:latest
+    command: --voice pt_BR-faber-medium
+    volumes:
+      - ./piper-data:/data
+    restart: unless-stopped
