@@ -136,13 +136,9 @@ O arquivo [`compose.yaml`](compose.yaml) deste repositório reproduz a base usad
 
 ## Artes conceituais da carcaça
 
-Conceitos visuais gerados com o Gemini a partir do briefing do projeto. A direção escolhida foi a esfera mecha estilo Haro (Gundam): corpo redondo, "orelhas"/antenas, tela redonda como rosto e pés de apoio. As imagens são referência de design; a modelagem 3D final será feita a partir das medidas reais da placa, em partes para impressão em PETG.
+Conceito visual gerado com o Gemini a partir do briefing do projeto. A direção escolhida foi a esfera mecha estilo Haro (Gundam): corpo redondo, "orelhas"/antenas, tela redonda como rosto e pés de apoio. A imagem é referência de design; a modelagem 3D final será feita a partir das medidas reais da placa, em partes para impressão em PETG.
 
-![Painel de conceitos de carcaça](docs/imagens/carcaca-conceitos-1.jpg)
-
-![Painel de conceitos de carcaça, variações](docs/imagens/carcaca-conceitos-2.jpg)
-
-![Conceito da carcaça Haro](docs/imagens/carcaca-haro-conceito.jpg)
+![Ficha técnica e conceito da carcaça Haro](docs/imagens/carcaca-haro-conceito.jpg)
 
 ![Carcaça Haro em movimento](docs/imagens/carcaca-haro.gif)
 
