@@ -4,7 +4,7 @@ A **EVA** é um assistente pessoal de voz em português brasileiro, construído 
 
 O nome foi escolhido em referência à primeira mulher: o começo de tudo. A ideia é criar uma assistente própria, com personalidade, rodando o máximo possível localmente e, no futuro, com um corpo físico pequeno baseado em ESP32-S3 e tela redonda.
 
-> Status atual: **fase 0 provada no PC**. A EVA já ouve em português, entende comandos locais, conversa com ajuda do Gemini e responde por voz.
+> Status atual: **fase 0 provada no PC**. A EVA já ouve em português, entende comandos locais, conversa com ajuda do Gemini, responde por voz, informa o clima e a palavra de ativação local foi validada no microfone do PC. O modelo personalizado "Hey Eva" está em treinamento.
 
 ## O que já foi feito
 
@@ -31,6 +31,9 @@ Concluído em dezembro de 2026:
   - Modelo que funcionou nos testes: `gemini-3.5-flash-lite`.
   - Instruções próprias em português brasileiro: respostas curtas, diretas, simpáticas e adequadas para leitura em voz alta.
 - A EVA já conversou em português com personalidade e humor.
+- Entidade de clima exposta manualmente: a EVA responde a temperatura atual. Entidades expostas são escolhidas uma a uma, sem exposição automática de entidades novas.
+- Pronúncia do nome corrigida nas instruções: escrever "Eva" com só a primeira letra maiúscula faz a voz falar o nome corretamente, em vez de ler "EVA" como sigla.
+- Observação prática de microfone: fone de ouvido com microfone perto da boca deixa a transcrição mais rápida e precisa; ruído ambiente (ventilador, TV) piora tempo e acertos.
 
 ### Números reais dos testes
 
@@ -40,6 +43,18 @@ Concluído em dezembro de 2026:
 - O gargalo atual é principalmente a transcrição local no PC, não a chamada ao Gemini.
 
 Esses números são medições do ambiente atual, não promessas de desempenho.
+
+### Palavra de ativação (wake word)
+
+Chamada oficial definida: **"Hey Eva, está aí?"** — "Hey Eva" é a palavra de ativação local e "está aí?" é o comando seguinte.
+
+Validado em 31/12/2026 no PC, com [`wakeword/teste_wakeword.py`](wakeword/teste_wakeword.py) e openWakeWord rodando 100% local:
+
+- Ambiente Python isolado (venv) com `openwakeword`, `pyaudio` e `numpy`.
+- Modelo pronto `hey_jarvis` detectado ao falar perto do microfone, com **0,97 de confiança**, sem enviar áudio para a nuvem.
+- A detecção é praticamente instantânea; a espera de 10 a 15 segundos da conversa vem da transcrição, do cérebro e da síntese de voz, não da chamada.
+
+O modelo personalizado `hey_eva.onnx` está sendo treinado com o notebook oficial do openWakeWord no Google Colab (GPU gratuita, amostras sintéticas; nenhuma gravação pessoal é enviada). O treino roda na nuvem, mas o modelo final roda localmente. Quando ele ficar pronto, basta trocar uma linha do script de teste.
 
 ## Arquitetura atual
 
@@ -115,20 +130,22 @@ O arquivo [`compose.yaml`](compose.yaml) deste repositório reproduz a base usad
 | Custo da fase 0 | R$ 0 em hardware e serviços |
 | Hardware futuro | Waveshare ESP32-S3-Touch-AMOLED-1.75C com bateria |
 | Tela futura | AMOLED redonda de 1,75", 466 × 466, sensível ao toque |
-| Carcaça futura | Impressão 3D em partes, PETG, sem cola |
+| Palavra de ativação | "Hey Eva", local com openWakeWord; modelo personalizado em treinamento |
+| Carcaça futura | Esfera mecha estilo Haro (Gundam), impressão 3D em partes, PETG, sem cola, com chave física de mudo |
 | Modelo do projeto | Teste pessoal, vídeo no canal Nerd de Gravata e portfólio |
 
 ## Próximos passos
 
-1. Expor a entidade de clima do Home Assistant para a EVA responder previsão do tempo.
+1. Concluir o treino do modelo `hey_eva.onnx` e validar a chamada "Hey Eva, está aí?" no PC.
 2. Medir separadamente o tempo de transcrição, cérebro e síntese de voz.
 3. Reduzir a latência com streaming, detecção de voz e ajustes de modelo.
 4. Testar uma voz feminina em português para a EVA.
 5. Gravar o primeiro vídeo do projeto no canal **Nerd de Gravata**.
-6. Avaliar Rust apenas nas partes pesadas ao redor do Home Assistant, sem perder as integrações prontas.
-7. Comprar a placa ESP32-S3 somente depois da fase 0 consolidada.
-8. Modelar e imprimir a carcaça redonda em partes.
-9. Criar o rostinho animado na tela AMOLED.
+6. Revisão de segurança com segundo olhar independente, usando só material público do repositório.
+7. Avaliar Rust apenas nas partes pesadas ao redor do Home Assistant, sem perder as integrações prontas.
+8. Comprar a placa ESP32-S3 somente depois da fase 0 consolidada.
+9. Modelar e imprimir a carcaça Haro em partes, com medidas reais da placa.
+10. Criar o rostinho animado na tela AMOLED.
 
 ## Ideia de evolução com Rust
 
