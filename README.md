@@ -130,9 +130,21 @@ O arquivo [`compose.yaml`](compose.yaml) deste repositório reproduz a base usad
 | Custo da fase 0 | R$ 0 em hardware e serviços |
 | Hardware futuro | Waveshare ESP32-S3-Touch-AMOLED-1.75C com bateria |
 | Tela futura | AMOLED redonda de 1,75", 466 × 466, sensível ao toque |
-| Palavra de ativação | "Hey Eva", local com openWakeWord; modelo personalizado em treinamento |
+| Palavra de ativação | "Hey Eva", local com openWakeWord; modelo personalizado treinado, validação com voz real em andamento |
 | Carcaça futura | Esfera mecha estilo Haro (Gundam), impressão 3D em partes, PETG, sem cola, com chave física de mudo |
 | Modelo do projeto | Teste pessoal, vídeo no canal Nerd de Gravata e portfólio |
+
+## Artes conceituais da carcaça
+
+Conceitos visuais gerados com o Gemini a partir do briefing do projeto. A direção escolhida foi a esfera mecha estilo Haro (Gundam): corpo redondo, "orelhas"/antenas, tela redonda como rosto e pés de apoio. As imagens são referência de design; a modelagem 3D final será feita a partir das medidas reais da placa, em partes para impressão em PETG.
+
+![Painel de conceitos de carcaça](docs/imagens/carcaca-conceitos-1.jpg)
+
+![Painel de conceitos de carcaça, variações](docs/imagens/carcaca-conceitos-2.jpg)
+
+![Conceito da carcaça Haro](docs/imagens/carcaca-haro-conceito.jpg)
+
+![Carcaça Haro em movimento](docs/imagens/carcaca-haro.gif)
 
 ## Próximos passos
 
